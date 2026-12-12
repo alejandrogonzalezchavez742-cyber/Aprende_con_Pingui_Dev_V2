@@ -1,0 +1,108 @@
+{
+  "node_modules/@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-ext-wght-normal.woff2": {
+    "file": "assets/bricolage-grotesque-latin-ext-wght-normal-CcLUaPy7.woff2",
+    "src": "node_modules/@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-ext-wght-normal.woff2"
+  },
+  "node_modules/@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-wght-normal.woff2": {
+    "file": "assets/bricolage-grotesque-latin-wght-normal-DLoelf7F.woff2",
+    "src": "node_modules/@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-wght-normal.woff2"
+  },
+  "node_modules/@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-vietnamese-wght-normal.woff2": {
+    "file": "assets/bricolage-grotesque-vietnamese-wght-normal-BUzh504Q.woff2",
+    "src": "node_modules/@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-vietnamese-wght-normal.woff2"
+  },
+  "node_modules/@fontsource-variable/jetbrains-mono/files/jetbrains-mono-cyrillic-ext-wght-normal.woff2": {
+    "file": "assets/jetbrains-mono-cyrillic-ext-wght-normal-EocZY2iu.woff2",
+    "src": "node_modules/@fontsource-variable/jetbrains-mono/files/jetbrains-mono-cyrillic-ext-wght-normal.woff2"
+  },
+  "node_modules/@fontsource-variable/jetbrains-mono/files/jetbrains-mono-cyrillic-wght-normal.woff2": {
+    "file": "assets/jetbrains-mono-cyrillic-wght-normal-D73BlboJ.woff2",
+    "src": "node_modules/@fontsource-variable/jetbrains-mono/files/jetbrains-mono-cyrillic-wght-normal.woff2"
+  },
+  "node_modules/@fontsource-variable/jetbrains-mono/files/jetbrains-mono-greek-wght-normal.woff2": {
+    "file": "assets/jetbrains-mono-greek-wght-normal-Bw9x6K1M.woff2",
+    "src": "node_modules/@fontsource-variable/jetbrains-mono/files/jetbrains-mono-greek-wght-normal.woff2"
+  },
+  "node_modules/@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-ext-wght-normal.woff2": {
+    "file": "assets/jetbrains-mono-latin-ext-wght-normal-DBQx-q_a.woff2",
+    "src": "node_modules/@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-ext-wght-normal.woff2"
+  },
+  "node_modules/@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2": {
+    "file": "assets/jetbrains-mono-latin-wght-normal-B9CIFXIH.woff2",
+    "src": "node_modules/@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2"
+  },
+  "node_modules/@fontsource-variable/jetbrains-mono/files/jetbrains-mono-vietnamese-wght-normal.woff2": {
+    "file": "assets/jetbrains-mono-vietnamese-wght-normal-Bt-aOZkq.woff2",
+    "src": "node_modules/@fontsource-variable/jetbrains-mono/files/jetbrains-mono-vietnamese-wght-normal.woff2"
+  },
+  "node_modules/@fontsource-variable/literata/files/literata-cyrillic-ext-wght-normal.woff2": {
+    "file": "assets/literata-cyrillic-ext-wght-normal-CGKlZYBf.woff2",
+    "src": "node_modules/@fontsource-variable/literata/files/literata-cyrillic-ext-wght-normal.woff2"
+  },
+  "node_modules/@fontsource-variable/literata/files/literata-cyrillic-wght-normal.woff2": {
+    "file": "assets/literata-cyrillic-wght-normal-DLqwHbi6.woff2",
+    "src": "node_modules/@fontsource-variable/literata/files/literata-cyrillic-wght-normal.woff2"
+  },
+  "node_modules/@fontsource-variable/literata/files/literata-greek-ext-wght-normal.woff2": {
+    "file": "assets/literata-greek-ext-wght-normal-e3e57Shi.woff2",
+    "src": "node_modules/@fontsource-variable/literata/files/literata-greek-ext-wght-normal.woff2"
+  },
+  "node_modules/@fontsource-variable/literata/files/literata-greek-wght-normal.woff2": {
+    "file": "assets/literata-greek-wght-normal-CO1l-giJ.woff2",
+    "src": "node_modules/@fontsource-variable/literata/files/literata-greek-wght-normal.woff2"
+  },
+  "node_modules/@fontsource-variable/literata/files/literata-latin-ext-wght-normal.woff2": {
+    "file": "assets/literata-latin-ext-wght-normal-BnEbWgdZ.woff2",
+    "src": "node_modules/@fontsource-variable/literata/files/literata-latin-ext-wght-normal.woff2"
+  },
+  "node_modules/@fontsource-variable/literata/files/literata-latin-wght-normal.woff2": {
+    "file": "assets/literata-latin-wght-normal-DLxlUchJ.woff2",
+    "src": "node_modules/@fontsource-variable/literata/files/literata-latin-wght-normal.woff2"
+  },
+  "node_modules/@fontsource-variable/literata/files/literata-vietnamese-wght-normal.woff2": {
+    "file": "assets/literata-vietnamese-wght-normal-LcSrhZ7T.woff2",
+    "src": "node_modules/@fontsource-variable/literata/files/literata-vietnamese-wght-normal.woff2"
+  },
+  "resources/css/app.css": {
+    "file": "assets/app-DOXf3PF0.css",
+    "name": "app",
+    "names": [
+      "app.css"
+    ],
+    "src": "resources/css/app.css",
+    "isEntry": true
+  },
+  "resources/js/app.js": {
+    "file": "assets/app-BeNdRCS3.js",
+    "name": "app",
+    "src": "resources/js/app.js",
+    "isEntry": true,
+    "css": [
+      "assets/app-MPU1xKDW.css"
+    ],
+    "assets": [
+      "assets/bricolage-grotesque-vietnamese-wght-normal-BUzh504Q.woff2",
+      "assets/bricolage-grotesque-latin-ext-wght-normal-CcLUaPy7.woff2",
+      "assets/bricolage-grotesque-latin-wght-normal-DLoelf7F.woff2",
+      "assets/literata-cyrillic-ext-wght-normal-CGKlZYBf.woff2",
+      "assets/literata-cyrillic-wght-normal-DLqwHbi6.woff2",
+      "assets/literata-greek-ext-wght-normal-e3e57Shi.woff2",
+      "assets/literata-greek-wght-normal-CO1l-giJ.woff2",
+      "assets/literata-vietnamese-wght-normal-LcSrhZ7T.woff2",
+      "assets/literata-latin-ext-wght-normal-BnEbWgdZ.woff2",
+      "assets/literata-latin-wght-normal-DLxlUchJ.woff2",
+      "assets/jetbrains-mono-cyrillic-ext-wght-normal-EocZY2iu.woff2",
+      "assets/jetbrains-mono-cyrillic-wght-normal-D73BlboJ.woff2",
+      "assets/jetbrains-mono-greek-wght-normal-Bw9x6K1M.woff2",
+      "assets/jetbrains-mono-vietnamese-wght-normal-Bt-aOZkq.woff2",
+      "assets/jetbrains-mono-latin-ext-wght-normal-DBQx-q_a.woff2",
+      "assets/jetbrains-mono-latin-wght-normal-B9CIFXIH.woff2"
+    ]
+  },
+  "resources/js/editor.js": {
+    "file": "assets/editor-DAPvVmKC.js",
+    "name": "editor",
+    "src": "resources/js/editor.js",
+    "isEntry": true
+  }
+}

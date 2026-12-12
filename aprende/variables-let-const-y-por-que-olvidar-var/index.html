@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="es">
+<head><meta name="pingui-static" content="/Aprende_con_Pingui_Dev_V2"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' https: data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'"><meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#f4f8fb">
+    <meta name="description" content="En JavaScript moderno declaramos variables con let y const. La regla de oro: usa const por defecto y cambia a let solo si vas a reasignar.
+const
+const nombre = &quot;Pingui&quot;;
+nombre = &quot;Otro&quot;; // TypeError
+let
+Tiene alcance d...">
+    <title>Variables: let, const y por qué olvidar var · Aprende con Pingui Dev</title>
+    <link rel="icon" href="/Aprende_con_Pingui_Dev_V2/favicon.png" type="image/png">
+    <link rel="preload" as="style" href="/Aprende_con_Pingui_Dev_V2/build/assets/app-DOXf3PF0.css" /><link rel="preload" as="style" href="/Aprende_con_Pingui_Dev_V2/build/assets/app-MPU1xKDW.css" /><link rel="modulepreload" as="script" href="/Aprende_con_Pingui_Dev_V2/build/assets/app-BeNdRCS3.js" /><link rel="stylesheet" href="/Aprende_con_Pingui_Dev_V2/build/assets/app-DOXf3PF0.css" /><link rel="stylesheet" href="/Aprende_con_Pingui_Dev_V2/build/assets/app-MPU1xKDW.css" /><script type="module" src="/Aprende_con_Pingui_Dev_V2/build/assets/app-BeNdRCS3.js"></script></head>
+<body>
+    <a href="#contenido" class="sr-only focus:not-sr-only focus:absolute focus:left-3 focus:top-3 focus:z-50 btn btn-primary">Saltar al contenido</a>
+    <header class="site-header">
+        <div class="bar">
+            <a href="/Aprende_con_Pingui_Dev_V2/" class="brand"><img src="/Aprende_con_Pingui_Dev_V2/images/pingui.png" width="119" height="181"
+     alt=""  aria-hidden="true"      class="pingui-img">
+<span class="brand-text"><small>Aprende con</small><span>Pingui <b>Dev</b></span></span></a>
+            <nav class="nav-links" aria-label="Principal">
+                <a href="/Aprende_con_Pingui_Dev_V2/#temas">Temas</a>
+                <a href="/Aprende_con_Pingui_Dev_V2/buscar/" >Buscar</a>
+                            </nav>
+            <button type="button" class="menu-btn" data-menu-toggle aria-controls="menu-movil" aria-expanded="false" aria-label="Abrir menú">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+            </button>
+        </div>
+        <nav id="menu-movil" class="mobile-nav" aria-label="Menú móvil" hidden>
+            <div class="p-4"><form method="GET" action="/Aprende_con_Pingui_Dev_V2/buscar/" role="search" class="searchbox">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    <label class="sr-only" for="q-da48eacb2180ef61c16eb14b50c8eefc">Buscar</label>
+    <input id="q-da48eacb2180ef61c16eb14b50c8eefc" type="search" name="q" value="" maxlength="100" placeholder="Buscar lecciones" autocomplete="off" enterkeyhint="search">
+    <button type="submit">Buscar</button>
+</form>
+</div>
+            <a href="/Aprende_con_Pingui_Dev_V2/#temas">Temas</a>
+            <a href="/Aprende_con_Pingui_Dev_V2/buscar/">Buscar</a>
+                    </nav>
+    </header>
+
+    <main id="contenido">
+                <div class="article-layout">
+        <article>
+            <header class="article-head">
+                <nav class="crumbs" aria-label="Migas de pan">
+                    <a href="/Aprende_con_Pingui_Dev_V2/">Inicio</a> <span aria-hidden="true">/</span>
+                    <a href="/Aprende_con_Pingui_Dev_V2/temas/javascript/">JavaScript</a>
+                                            <span aria-hidden="true">/</span>
+                        <a href="/Aprende_con_Pingui_Dev_V2/temas/javascript/javascript-fundamentos/">Fundamentos</a>
+                                    </nav>
+                <h1>Variables: let, const y por qué olvidar var</h1>
+                <div class="meta">
+                    <time datetime="2026-12-03">3 de diciembre, 2026</time>
+                    <span>· 1 min de lectura</span>
+                </div>
+            </header>
+            
+            <div class="prose-pingui mt-8"><p>En JavaScript moderno declaramos variables con <code>let</code> y <code>const</code>. La regla de oro: <strong>usa <code>const</code> por defecto</strong> y cambia a <code>let</code> solo si vas a reasignar.</p><h2>const</h2><pre><code>const nombre = "Pingui";
+nombre = "Otro"; // TypeError</code></pre><h2>let</h2><p>Tiene alcance de bloque: solo existe dentro de las llaves donde se declara.</p><pre><code>for (let i = 0; i &lt; 3; i++) {
+  console.log(i);
+}</code></pre><blockquote>Un pingüino ordenado declara cada variable justo donde la necesita.</blockquote></div>
+        </article>
+
+        <aside class="flex flex-col gap-5 lg:sticky lg:top-24 lg:self-start">
+            <form method="GET" action="/Aprende_con_Pingui_Dev_V2/buscar/" role="search" class="searchbox"><input type="hidden" name="tema" value="javascript">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    <label class="sr-only" for="q-a3eaad107312f9b0b4752f685a12bb64">Buscar</label>
+    <input id="q-a3eaad107312f9b0b4752f685a12bb64" type="search" name="q" value="" maxlength="100" placeholder="Buscar en JavaScript" autocomplete="off" enterkeyhint="search">
+    <button type="submit">Buscar</button>
+</form>
+                            <div class="aside-box">
+                    <h2>Subtemas de JavaScript</h2>
+                                            <a href="/Aprende_con_Pingui_Dev_V2/temas/javascript/javascript-fundamentos/"  aria-current="true" >Fundamentos</a>
+                                            <a href="/Aprende_con_Pingui_Dev_V2/temas/javascript/javascript-el-dom/" >El DOM</a>
+                                            <a href="/Aprende_con_Pingui_Dev_V2/temas/javascript/javascript-asincronia/" >Asincronía</a>
+                                    </div>
+                                        <div class="aside-box">
+                    <h2>Sigue aprendiendo</h2>
+                                            <a href="/Aprende_con_Pingui_Dev_V2/aprende/funciones-flecha-en-5-minutos/">Funciones flecha en 5 minutos</a>
+                                    </div>
+                    </aside>
+    </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="wrap flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
+            <div class="flex items-center gap-2"><img src="/Aprende_con_Pingui_Dev_V2/images/pingui.png" width="119" height="181"
+     alt=""  aria-hidden="true"      class="pingui-img h-6 w-6">
+ <span>Aprende con Pingui Dev · sin prisa, pero sin pausa.</span></div>
+            <span>© 2026 Aprende con Pingui Dev</span>
+        </div>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="es">
+<head><meta name="pingui-static" content="/Aprende_con_Pingui_Dev_V2"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' https: data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'"><meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#f4f8fb">
+    <meta name="description" content="Un repositorio público lo puede leer cualquier persona, y hay programas que recorren GitHub buscando contraseñas olvidadas. Que no te pase.
+
+Nunca subas
+
+El archivo .env (contraseñas de la base de datos, claves de API,...">
+    <title>.gitignore y secretos: lo que nunca debes subir · Aprende con Pingui Dev</title>
+    <link rel="icon" href="/Aprende_con_Pingui_Dev_V2/favicon.png" type="image/png">
+    <link rel="preload" as="style" href="/Aprende_con_Pingui_Dev_V2/build/assets/app-DOXf3PF0.css" /><link rel="preload" as="style" href="/Aprende_con_Pingui_Dev_V2/build/assets/app-MPU1xKDW.css" /><link rel="modulepreload" as="script" href="/Aprende_con_Pingui_Dev_V2/build/assets/app-BeNdRCS3.js" /><link rel="stylesheet" href="/Aprende_con_Pingui_Dev_V2/build/assets/app-DOXf3PF0.css" /><link rel="stylesheet" href="/Aprende_con_Pingui_Dev_V2/build/assets/app-MPU1xKDW.css" /><script type="module" src="/Aprende_con_Pingui_Dev_V2/build/assets/app-BeNdRCS3.js"></script></head>
+<body>
+    <a href="#contenido" class="sr-only focus:not-sr-only focus:absolute focus:left-3 focus:top-3 focus:z-50 btn btn-primary">Saltar al contenido</a>
+    <header class="site-header">
+        <div class="bar">
+            <a href="/Aprende_con_Pingui_Dev_V2/" class="brand"><img src="/Aprende_con_Pingui_Dev_V2/images/pingui.png" width="119" height="181"
+     alt=""  aria-hidden="true"      class="pingui-img">
+<span class="brand-text"><small>Aprende con</small><span>Pingui <b>Dev</b></span></span></a>
+            <nav class="nav-links" aria-label="Principal">
+                <a href="/Aprende_con_Pingui_Dev_V2/#temas">Temas</a>
+                <a href="/Aprende_con_Pingui_Dev_V2/buscar/" >Buscar</a>
+                            </nav>
+            <button type="button" class="menu-btn" data-menu-toggle aria-controls="menu-movil" aria-expanded="false" aria-label="Abrir menú">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+            </button>
+        </div>
+        <nav id="menu-movil" class="mobile-nav" aria-label="Menú móvil" hidden>
+            <div class="p-4"><form method="GET" action="/Aprende_con_Pingui_Dev_V2/buscar/" role="search" class="searchbox">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    <label class="sr-only" for="q-da48eacb2180ef61c16eb14b50c8eefc">Buscar</label>
+    <input id="q-da48eacb2180ef61c16eb14b50c8eefc" type="search" name="q" value="" maxlength="100" placeholder="Buscar lecciones" autocomplete="off" enterkeyhint="search">
+    <button type="submit">Buscar</button>
+</form>
+</div>
+            <a href="/Aprende_con_Pingui_Dev_V2/#temas">Temas</a>
+            <a href="/Aprende_con_Pingui_Dev_V2/buscar/">Buscar</a>
+                    </nav>
+    </header>
+
+    <main id="contenido">
+                <div class="article-layout">
+        <article>
+            <header class="article-head">
+                <nav class="crumbs" aria-label="Migas de pan">
+                    <a href="/Aprende_con_Pingui_Dev_V2/">Inicio</a> <span aria-hidden="true">/</span>
+                    <a href="/Aprende_con_Pingui_Dev_V2/temas/github/">github</a>
+                                            <span aria-hidden="true">/</span>
+                        <a href="/Aprende_con_Pingui_Dev_V2/temas/github/github-colaborar-y-proteger-tu-repo/">Colaborar y proteger tu repo</a>
+                                    </nav>
+                <h1>.gitignore y secretos: lo que nunca debes subir</h1>
+                <div class="meta">
+                    <time datetime="2026-12-12">12 de diciembre, 2026</time>
+                    <span>· 1 min de lectura</span>
+                </div>
+            </header>
+            
+            <div class="prose-pingui mt-8"><p>Un repositorio público lo puede leer <strong>cualquier persona</strong>, y hay programas que recorren GitHub buscando contraseñas olvidadas. Que no te pase.</p>
+<h2>Nunca subas</h2>
+<ul><li><p>El archivo <code>.env</code> (contraseñas de la base de datos, claves de API, <code>APP_KEY</code>).</p></li>
+<li><p>Contraseñas o tokens escritos dentro del código.</p></li>
+<li><p>Bases de datos locales (<code>.sqlite</code>) y copias de seguridad.</p></li>
+<li><p>Carpetas que se regeneran: <code>vendor/</code> y <code>node_modules/</code>.</p></li></ul>
+<h2>.gitignore</h2>
+<p>Es un archivo con la lista de lo que Git debe ignorar:</p>
+<pre><code>.env
+/vendor
+/node_modules
+*.log</code></pre>
+<p>En su lugar se sube un <code>.env.example</code> con los nombres de las variables <em>sin</em> los valores, para que otras personas sepan qué configurar.</p>
+<h2>Comprueba antes de subir</h2>
+<pre><code>git status                 # .env NO debe aparecer
+git diff --cached --name-only</code></pre>
+<img src="/Aprende_con_Pingui_Dev_V2/storage/posts/2026/12/TfwzJD8HsLQ82T67OrdwQxKTtg0SnGXzwLUBiCLP.webp" alt="Terminal: git status sin el archivo .env y el contenido de .gitignore" class="img-center img-full"><h2>¿Ya lo subiste por error?</h2>
+<ol><li><p><strong>Cambia la contraseña o la clave inmediatamente.</strong> Es lo más importante.</p></li>
+<li><p>Añade el archivo a <code>.gitignore</code> y sácalo del repo con <code>git rm --cached .env</code>.</p></li></ol>
+<blockquote><p>Borrar el archivo no basta: sigue en el historial de Git. Por eso lo primero siempre es cambiar el secreto.</p></blockquote></div>
+        </article>
+
+        <aside class="flex flex-col gap-5 lg:sticky lg:top-24 lg:self-start">
+            <form method="GET" action="/Aprende_con_Pingui_Dev_V2/buscar/" role="search" class="searchbox"><input type="hidden" name="tema" value="github">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    <label class="sr-only" for="q-18e92cd4badfd0e941f1535fa53e25b9">Buscar</label>
+    <input id="q-18e92cd4badfd0e941f1535fa53e25b9" type="search" name="q" value="" maxlength="100" placeholder="Buscar en github" autocomplete="off" enterkeyhint="search">
+    <button type="submit">Buscar</button>
+</form>
+                            <div class="aside-box">
+                    <h2>Subtemas de github</h2>
+                                            <a href="/Aprende_con_Pingui_Dev_V2/temas/github/github-primeros-pasos/" >Primeros pasos</a>
+                                            <a href="/Aprende_con_Pingui_Dev_V2/temas/github/github-ramas-y-pull-requests/" >Ramas y Pull Requests</a>
+                                            <a href="/Aprende_con_Pingui_Dev_V2/temas/github/github-colaborar-y-proteger-tu-repo/"  aria-current="true" >Colaborar y proteger tu repo</a>
+                                    </div>
+                                        <div class="aside-box">
+                    <h2>Sigue aprendiendo</h2>
+                                            <a href="/Aprende_con_Pingui_Dev_V2/aprende/issues-forks-y-como-contribuir-a-otros-proyectos/">Issues, forks y cómo contribuir a otros proyectos</a>
+                                            <a href="/Aprende_con_Pingui_Dev_V2/aprende/iniciar-sesion-desde-la-terminal-tokens-ssh-y-gh/">Iniciar sesión desde la terminal: tokens, SSH y gh</a>
+                                            <a href="/Aprende_con_Pingui_Dev_V2/aprende/un-readme-que-de-ganas-de-usar-tu-proyecto/">Un README que dé ganas de usar tu proyecto</a>
+                                    </div>
+                    </aside>
+    </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="wrap flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
+            <div class="flex items-center gap-2"><img src="/Aprende_con_Pingui_Dev_V2/images/pingui.png" width="119" height="181"
+     alt=""  aria-hidden="true"      class="pingui-img h-6 w-6">
+ <span>Aprende con Pingui Dev · sin prisa, pero sin pausa.</span></div>
+            <span>© 2026 Aprende con Pingui Dev</span>
+        </div>
+    </footer>
+</body>
+</html>
