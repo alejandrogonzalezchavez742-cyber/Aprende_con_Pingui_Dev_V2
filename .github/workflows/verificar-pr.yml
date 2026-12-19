@@ -1,0 +1,104 @@
+name: Verificar PR
+
+# 1) ¿La rama se puede unir con main sin conflictos?
+# 2) ¿El resultado de esa unión funciona? (pruebas del sitio estático)
+# Además, cada vez que main cambia se revisa que los PR abiertos sigan sin conflictos.
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: verificar-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  conflictos:
+    name: Sin conflictos con main
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar la rama del PR
+        uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+
+      - name: Intentar unir main en la rama
+        env:
+          BASE: ${{ github.event.pull_request.base.ref }}
+          HEAD_REF: ${{ github.event.pull_request.head.ref }}
+        run: |
+          git config user.name "ci" && git config user.email "ci@localhost"
+          git fetch --no-tags origin "$BASE"
+          if git merge --no-commit --no-ff "origin/$BASE" > /dev/null 2>&1; then
+            echo "### ✅ \`$HEAD_REF\` se une con \`$BASE\` sin conflictos" >> "$GITHUB_STEP_SUMMARY"
+            git merge --abort 2>/dev/null || true
+          else
+            {
+              echo "### ❌ \`$HEAD_REF\` tiene conflictos con \`$BASE\`"
+              echo "Archivos en conflicto:"
+              git diff --name-only --diff-filter=U | sed 's/^/- /'
+              echo ""
+              echo "Resuélvelos en tu equipo: \`git switch $HEAD_REF && git merge origin/$BASE\`, corrige, \`git add\`, \`git commit\` y \`git push\`."
+            } >> "$GITHUB_STEP_SUMMARY"
+            git diff --name-only --diff-filter=U | sed 's/^/::error file=&::Conflicto con '"$BASE"': /'
+            exit 1
+          fi
+
+  pruebas:
+    name: Pruebas del sitio
+    needs: conflictos
+    # En un PR, actions/checkout descarga el commit de prueba "PR + main ya unidos":
+    # se prueba exactamente lo que quedaría en main al aceptar el PR.
+    if: always() && (needs.conflictos.result == 'success' || needs.conflictos.result == 'skipped')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - name: Verificar páginas, enlaces e índice del buscador
+        run: node .github/scripts/verificar-sitio.mjs
+
+  prs-abiertos:
+    name: PR abiertos siguen sin conflictos
+    # Cuando main avanza (p. ej. con pingui:publicar), un PR que estaba limpio puede quedar en conflicto.
+    if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - name: Probar la unión de cada PR abierto con main
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "ci" && git config user.email "ci@localhost"
+          conflictos=0
+          for pr in $(gh pr list --state open --base main --json number --jq '.[].number'); do
+            git fetch --no-tags -q origin "pull/$pr/head:pr-$pr"
+            git checkout -q "pr-$pr"
+            if git merge --no-commit --no-ff origin/main > /dev/null 2>&1; then
+              echo "✅ PR #$pr se une sin conflictos" | tee -a "$GITHUB_STEP_SUMMARY"
+              git merge --abort 2>/dev/null || true
+            else
+              archivos=$(git diff --name-only --diff-filter=U | sed 's/^/- `/; s/$/`/')
+              git merge --abort
+              echo "❌ PR #$pr tiene conflictos con main" | tee -a "$GITHUB_STEP_SUMMARY"
+              printf '⚠️ Después del último cambio en `main` (%s), este PR ya **no se puede unir sin conflictos**.\n\nArchivos en conflicto:\n%s\n\nActualiza la rama con `git merge origin/main`, resuelve y vuelve a subirla.' \
+                "${GITHUB_SHA::7}" "$archivos" | gh pr comment "$pr" --body-file -
+              conflictos=1
+            fi
+            git checkout -q --detach "$GITHUB_SHA"
+          done
+          exit $conflictos
