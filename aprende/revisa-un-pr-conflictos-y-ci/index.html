@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="es">
+<head><meta name="pingui-static" content="/Aprende_con_Pingui_Dev_V2"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' https: data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'"><meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#f4f8fb">
+    <meta name="description" content="Antes de unir un Pull Request, comprueba que la rama se une a main sin conflictos y deja que la CI pruebe que el resultado funciona.">
+    <title>Revisa un PR: conflictos y pruebas con la CI · Aprende con Pingui Dev</title>
+    <link rel="icon" href="/Aprende_con_Pingui_Dev_V2/favicon.png" type="image/png">
+    <link rel="preload" as="style" href="/Aprende_con_Pingui_Dev_V2/build/assets/app-DOXf3PF0.css" /><link rel="preload" as="style" href="/Aprende_con_Pingui_Dev_V2/build/assets/app-MPU1xKDW.css" /><link rel="modulepreload" as="script" href="/Aprende_con_Pingui_Dev_V2/build/assets/app-BeNdRCS3.js" /><link rel="stylesheet" href="/Aprende_con_Pingui_Dev_V2/build/assets/app-DOXf3PF0.css" /><link rel="stylesheet" href="/Aprende_con_Pingui_Dev_V2/build/assets/app-MPU1xKDW.css" /><script type="module" src="/Aprende_con_Pingui_Dev_V2/build/assets/app-BeNdRCS3.js"></script></head>
+<body>
+    <a href="#contenido" class="sr-only focus:not-sr-only focus:absolute focus:left-3 focus:top-3 focus:z-50 btn btn-primary">Saltar al contenido</a>
+    <header class="site-header">
+        <div class="bar">
+            <a href="/Aprende_con_Pingui_Dev_V2/" class="brand"><img src="/Aprende_con_Pingui_Dev_V2/images/pingui.png" width="119" height="181"
+     alt=""  aria-hidden="true"      class="pingui-img">
+<span class="brand-text"><small>Aprende con</small><span>Pingui <b>Dev</b></span></span></a>
+            <nav class="nav-links" aria-label="Principal">
+                <a href="/Aprende_con_Pingui_Dev_V2/#temas">Temas</a>
+                <a href="/Aprende_con_Pingui_Dev_V2/buscar/" >Buscar</a>
+                            </nav>
+            <button type="button" class="menu-btn" data-menu-toggle aria-controls="menu-movil" aria-expanded="false" aria-label="Abrir menú">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+            </button>
+        </div>
+        <nav id="menu-movil" class="mobile-nav" aria-label="Menú móvil" hidden>
+            <div class="p-4"><form method="GET" action="/Aprende_con_Pingui_Dev_V2/buscar/" role="search" class="searchbox">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    <label class="sr-only" for="q-da48eacb2180ef61c16eb14b50c8eefc">Buscar</label>
+    <input id="q-da48eacb2180ef61c16eb14b50c8eefc" type="search" name="q" value="" maxlength="100" placeholder="Buscar lecciones" autocomplete="off" enterkeyhint="search">
+    <button type="submit">Buscar</button>
+</form>
+</div>
+            <a href="/Aprende_con_Pingui_Dev_V2/#temas">Temas</a>
+            <a href="/Aprende_con_Pingui_Dev_V2/buscar/">Buscar</a>
+                    </nav>
+    </header>
+
+    <main id="contenido">
+                <div class="article-layout">
+        <article>
+            <header class="article-head">
+                <nav class="crumbs" aria-label="Migas de pan">
+                    <a href="/Aprende_con_Pingui_Dev_V2/">Inicio</a> <span aria-hidden="true">/</span>
+                    <a href="/Aprende_con_Pingui_Dev_V2/temas/github/">github</a>
+                                            <span aria-hidden="true">/</span>
+                        <a href="/Aprende_con_Pingui_Dev_V2/temas/github/github-ramas-y-pull-requests/">Ramas y Pull Requests</a>
+                                    </nav>
+                <h1>Revisa un PR: conflictos y pruebas con la CI</h1>
+                <div class="meta">
+                    <time datetime="2026-12-19">19 de diciembre, 2026</time>
+                    <span>· 4 min de lectura</span>
+                </div>
+            </header>
+            
+            <div class="prose-pingui mt-8"><p>Antes de pulsar <strong>Merge pull request</strong> hay que responder dos preguntas: <strong>¿las ramas se pueden unir sin conflictos?</strong> y <strong>¿lo que resulta de unirlas sigue funcionando?</strong> Puedes hacerlo a mano, pero lo mejor es que la <strong>CI</strong> (integración continua) lo compruebe sola en cada PR.</p>
+<h2>1. ¿Se pueden unir? (conflictos)</h2>
+<p>Un conflicto aparece cuando tu rama y <code>main</code> cambiaron las mismas líneas. GitHub lo avisa en el PR con el mensaje <em>This branch has conflicts that must be resolved</em>. Para comprobarlo tú en tu equipo:</p>
+<pre><code>git switch mi-rama
+git fetch origin
+git merge --no-commit --no-ff origin/main   # prueba la unión sin guardarla
+git diff --name-only --diff-filter=U        # lista los archivos en conflicto
+git merge --abort                           # deja todo como estaba</code></pre>
+<p>Si no hay conflictos, verás <em>Automatic merge went well</em>. Si los hay, resuélvelos como en la lección <strong>Resolver conflictos sin pánico</strong>, haz commit y vuelve a subir la rama: el PR se actualiza solo.</p>
+<h2>2. ¿Funciona el resultado? (pruebas)</h2>
+<p>Que no haya conflictos no garantiza que todo funcione: tu rama puede enlazar una página que otra persona borró en <code>main</code>. Por eso las pruebas tienen que correr sobre <strong>la unión</strong>, no solo sobre tu rama. GitHub Actions lo hace por ti: en un PR, <code>actions/checkout</code> descarga un commit de prueba con tu rama <strong>ya unida</strong> a <code>main</code>.</p>
+<h2>3. La CI que lo revisa todo</h2>
+<p>Crea el archivo <code>.github/workflows/verificar-pr.yml</code> con dos trabajos (<em>jobs</em>). El segundo solo corre si el primero pasa:</p>
+<pre><code>name: Verificar PR
+on:
+  pull_request:
+    branches: [main]
+
+jobs:
+  conflictos:
+    name: Sin conflictos con main
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+      - run: |
+          git config user.name ci &amp;&amp; git config user.email ci@localhost
+          git merge --no-commit --no-ff origin/main
+
+  pruebas:
+    name: Pruebas del sitio
+    needs: conflictos
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7      # rama + main ya unidas
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - run: node .github/scripts/verificar-sitio.mjs</code></pre>
+<p>En esta misma web, el script de pruebas revisa que cada enlace interno apunte a una página que existe, que el índice del buscador sea válido y que ninguna página tenga marcadores de conflicto olvidados (<code>&lt;&lt;&lt;&lt;&lt;&lt;&lt;</code>). En tu proyecto pon aquí tus propias pruebas: <code>php artisan test</code>, <code>npm test</code>, <code>pytest</code>…</p>
+<h2>4. Lee el resultado en el PR</h2>
+<p>Abajo del PR, en la sección de <strong>checks</strong> (o en la pestaña <strong>Checks</strong>), verás cada trabajo:</p>
+<table><tbody><tr><th>Check</th><th>Qué significa</th></tr>
+<tr><td>✅ Sin conflictos con main</td><td>La rama se une a <code>main</code> sin choques</td></tr>
+<tr><td>✅ Pruebas del sitio</td><td>Lo que quedaría en <code>main</code> funciona</td></tr>
+<tr><td>❌ cualquiera de los dos</td><td>Entra en <strong>Details</strong>: verás los archivos en conflicto o la prueba que falló</td></tr></tbody></table>
+<p>Desde la terminal: <code>gh pr checks 1 --watch</code> espera a que terminen, y <code>gh pr view 1 --json mergeable</code> te dice si GitHub lo puede unir.</p>
+<h2>5. Una trampa: los PR con conflictos no ejecutan la CI</h2>
+<p>Si un PR ya tiene conflictos, GitHub <strong>no ejecuta</strong> los workflows de <code>pull_request</code>. Y un PR que estaba limpio puede quedar en conflicto cuando otro cambio entra a <code>main</code>. La solución: un tercer trabajo que corre con cada <code>push</code> a <code>main</code>, prueba la unión de todos los PR abiertos y deja un comentario en los que quedaron en conflicto.</p>
+<h2>6. Haz que la CI sea obligatoria</h2>
+<p>En <strong>Settings › Rules › Rulesets</strong> (o <em>Branches › Branch protection</em>) crea una regla para <code>main</code> con <strong>Require status checks to pass</strong> y elige <em>Sin conflictos con main</em> y <em>Pruebas del sitio</em>. Así el botón de merge se bloquea hasta que todo esté en verde.</p>
+<h2>Ejemplo real</h2>
+<p>Esta CI se agregó a la web de Pingui en el <a href="https://github.com/alejandrogonzalezchavez742-cyber/Aprende_con_Pingui_Dev_V2/pull/1" rel="nofollow noreferrer noopener" target="_blank">PR #1 del repositorio</a>: ahí puedes ver la descripción, los archivos y los checks en verde.</p></div>
+        </article>
+
+        <aside class="flex flex-col gap-5 lg:sticky lg:top-24 lg:self-start">
+            <form method="GET" action="/Aprende_con_Pingui_Dev_V2/buscar/" role="search" class="searchbox"><input type="hidden" name="tema" value="github">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    <label class="sr-only" for="q-18e92cd4badfd0e941f1535fa53e25b9">Buscar</label>
+    <input id="q-18e92cd4badfd0e941f1535fa53e25b9" type="search" name="q" value="" maxlength="100" placeholder="Buscar en github" autocomplete="off" enterkeyhint="search">
+    <button type="submit">Buscar</button>
+</form>
+                            <div class="aside-box">
+                    <h2>Subtemas de github</h2>
+                                            <a href="/Aprende_con_Pingui_Dev_V2/temas/github/github-primeros-pasos/" >Primeros pasos</a>
+                                            <a href="/Aprende_con_Pingui_Dev_V2/temas/github/github-ramas-y-pull-requests/"  aria-current="true" >Ramas y Pull Requests</a>
+                                            <a href="/Aprende_con_Pingui_Dev_V2/temas/github/github-colaborar-y-proteger-tu-repo/" >Colaborar y proteger tu repo</a>
+                                    </div>
+                                        <div class="aside-box">
+                    <h2>Sigue aprendiendo</h2>
+                                            <a href="/Aprende_con_Pingui_Dev_V2/aprende/resolver-conflictos-sin-panico/">Resolver conflictos sin pánico</a>
+                                            <a href="/Aprende_con_Pingui_Dev_V2/aprende/pull-requests-paso-a-paso/">Pull Requests paso a paso</a>
+                                            <a href="/Aprende_con_Pingui_Dev_V2/aprende/ramas-prueba-cosas-sin-romper-main/">Ramas: prueba cosas sin romper main</a>
+                                    </div>
+                    </aside>
+    </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="wrap flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
+            <div class="flex items-center gap-2"><img src="/Aprende_con_Pingui_Dev_V2/images/pingui.png" width="119" height="181"
+     alt=""  aria-hidden="true"      class="pingui-img h-6 w-6">
+ <span>Aprende con Pingui Dev · sin prisa, pero sin pausa.</span></div>
+            <span>© 2026 Aprende con Pingui Dev</span>
+        </div>
+    </footer>
+</body>
+</html>
