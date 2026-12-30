@@ -15,7 +15,7 @@ Usarlo
 $ruta =...">
     <title>Laravel + S3: guardar archivos en un bucket · Aprende con Pingui Dev</title>
     <link rel="icon" href="/Aprende_con_Pingui_Dev_V2/favicon.png" type="image/png">
-    <link rel="preload" as="style" href="/Aprende_con_Pingui_Dev_V2/build/assets/app-DOXf3PF0.css" /><link rel="preload" as="style" href="/Aprende_con_Pingui_Dev_V2/build/assets/app-MPU1xKDW.css" /><link rel="modulepreload" as="script" href="/Aprende_con_Pingui_Dev_V2/build/assets/app-BeNdRCS3.js" /><link rel="stylesheet" href="/Aprende_con_Pingui_Dev_V2/build/assets/app-DOXf3PF0.css" /><link rel="stylesheet" href="/Aprende_con_Pingui_Dev_V2/build/assets/app-MPU1xKDW.css" /><script type="module" src="/Aprende_con_Pingui_Dev_V2/build/assets/app-BeNdRCS3.js"></script></head>
+    <link rel="preload" as="style" href="/Aprende_con_Pingui_Dev_V2/build/assets/app-D1x_WIaK.css" /><link rel="preload" as="style" href="/Aprende_con_Pingui_Dev_V2/build/assets/app-MPU1xKDW.css" /><link rel="modulepreload" as="script" href="/Aprende_con_Pingui_Dev_V2/build/assets/app-BeNdRCS3.js" /><link rel="stylesheet" href="/Aprende_con_Pingui_Dev_V2/build/assets/app-D1x_WIaK.css" /><link rel="stylesheet" href="/Aprende_con_Pingui_Dev_V2/build/assets/app-MPU1xKDW.css" /><script type="module" src="/Aprende_con_Pingui_Dev_V2/build/assets/app-BeNdRCS3.js"></script></head>
 <body>
     <a href="#contenido" class="sr-only focus:not-sr-only focus:absolute focus:left-3 focus:top-3 focus:z-50 btn btn-primary">Saltar al contenido</a>
     <header class="site-header">
@@ -45,7 +45,7 @@ $ruta =...">
     </header>
 
     <main id="contenido">
-                <div class="article-layout">
+            <div class="article-layout">
         <article>
             <header class="article-head">
                 <nav class="crumbs" aria-label="Migas de pan">
@@ -72,14 +72,14 @@ Storage::disk('s3')-&gt;delete($ruta);</code></pre>
 <p>Esta web guarda las imágenes en el disco <code>public</code> local. Pasarlas a un bucket sería cambiar ese disco por <code>s3</code> y mover los archivos.</p></div>
         </article>
 
-        <aside class="flex flex-col gap-5 lg:sticky lg:top-24 lg:self-start">
+        <aside class="flex flex-col gap-5 lg:sticky lg:top-24 lg:self-start lg:max-h-[calc(100vh-7rem)] lg:overflow-y-auto">
             <form method="GET" action="/Aprende_con_Pingui_Dev_V2/buscar/" role="search" class="searchbox"><input type="hidden" name="tema" value="buckets">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
     <label class="sr-only" for="q-df6fc0f1a3e32b5ea43d928f3161e7f9">Buscar</label>
     <input id="q-df6fc0f1a3e32b5ea43d928f3161e7f9" type="search" name="q" value="" maxlength="100" placeholder="Buscar en Buckets (almacenamiento de objetos)" autocomplete="off" enterkeyhint="search">
     <button type="submit">Buscar</button>
 </form>
-                                        <div class="aside-box">
+                            <div class="aside-box">
                     <h2>Sigue aprendiendo</h2>
                                             <a href="/Aprende_con_Pingui_Dev_V2/aprende/buckets-seguros-y-urls-temporales/">Buckets seguros y URLs temporales</a>
                                             <a href="/Aprende_con_Pingui_Dev_V2/aprende/que-es-un-bucket/">¿Qué es un bucket?</a>
