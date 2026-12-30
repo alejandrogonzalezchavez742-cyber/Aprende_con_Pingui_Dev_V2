@@ -16,7 +16,7 @@ git restore index.html
 g...">
     <title>Deshacer cambios sin miedo · Aprende con Pingui Dev</title>
     <link rel="icon" href="/Aprende_con_Pingui_Dev_V2/favicon.png" type="image/png">
-    <link rel="preload" as="style" href="/Aprende_con_Pingui_Dev_V2/build/assets/app-DOXf3PF0.css" /><link rel="preload" as="style" href="/Aprende_con_Pingui_Dev_V2/build/assets/app-MPU1xKDW.css" /><link rel="modulepreload" as="script" href="/Aprende_con_Pingui_Dev_V2/build/assets/app-BeNdRCS3.js" /><link rel="stylesheet" href="/Aprende_con_Pingui_Dev_V2/build/assets/app-DOXf3PF0.css" /><link rel="stylesheet" href="/Aprende_con_Pingui_Dev_V2/build/assets/app-MPU1xKDW.css" /><script type="module" src="/Aprende_con_Pingui_Dev_V2/build/assets/app-BeNdRCS3.js"></script></head>
+    <link rel="preload" as="style" href="/Aprende_con_Pingui_Dev_V2/build/assets/app-D1x_WIaK.css" /><link rel="preload" as="style" href="/Aprende_con_Pingui_Dev_V2/build/assets/app-MPU1xKDW.css" /><link rel="modulepreload" as="script" href="/Aprende_con_Pingui_Dev_V2/build/assets/app-BeNdRCS3.js" /><link rel="stylesheet" href="/Aprende_con_Pingui_Dev_V2/build/assets/app-D1x_WIaK.css" /><link rel="stylesheet" href="/Aprende_con_Pingui_Dev_V2/build/assets/app-MPU1xKDW.css" /><script type="module" src="/Aprende_con_Pingui_Dev_V2/build/assets/app-BeNdRCS3.js"></script></head>
 <body>
     <a href="#contenido" class="sr-only focus:not-sr-only focus:absolute focus:left-3 focus:top-3 focus:z-50 btn btn-primary">Saltar al contenido</a>
     <header class="site-header">
@@ -46,7 +46,7 @@ g...">
     </header>
 
     <main id="contenido">
-                <div class="article-layout">
+            <div class="article-layout">
         <article>
             <header class="article-head">
                 <nav class="crumbs" aria-label="Migas de pan">
@@ -81,24 +81,46 @@ git revert 8b3893a</code></pre>
 <p><code>git revert</code> <strong>añade</strong> un commit que anula al otro: el historial queda intacto y nadie del equipo tiene problemas. <code>git reset</code> <strong>reescribe</strong> el historial; si ya lo subiste, obliga a forzar el push y complica la vida a todos.</p></div>
         </article>
 
-        <aside class="flex flex-col gap-5 lg:sticky lg:top-24 lg:self-start">
+        <aside class="flex flex-col gap-5 lg:sticky lg:top-24 lg:self-start lg:max-h-[calc(100vh-7rem)] lg:overflow-y-auto">
             <form method="GET" action="/Aprende_con_Pingui_Dev_V2/buscar/" role="search" class="searchbox"><input type="hidden" name="tema" value="git">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
     <label class="sr-only" for="q-6af83ee671bccc3cfa4d220899c66edb">Buscar</label>
     <input id="q-6af83ee671bccc3cfa4d220899c66edb" type="search" name="q" value="" maxlength="100" placeholder="Buscar en Git" autocomplete="off" enterkeyhint="search">
     <button type="submit">Buscar</button>
 </form>
-                            <div class="aside-box">
+                            <nav class="aside-box aside-index" aria-label="Subtemas de Git">
                     <h2>Subtemas de Git</h2>
-                                            <a href="/Aprende_con_Pingui_Dev_V2/temas/git/git-primeros-pasos/" >Primeros pasos</a>
-                                            <a href="/Aprende_con_Pingui_Dev_V2/temas/git/git-el-dia-a-dia/" >El día a día</a>
-                                            <a href="/Aprende_con_Pingui_Dev_V2/temas/git/git-deshacer-y-ramas/"  aria-current="true" >Deshacer y ramas</a>
-                                    </div>
-                                        <div class="aside-box">
-                    <h2>Sigue aprendiendo</h2>
-                                            <a href="/Aprende_con_Pingui_Dev_V2/aprende/unir-ramas-en-tu-computadora-merge/">Unir ramas en tu computadora: merge</a>
-                                            <a href="/Aprende_con_Pingui_Dev_V2/aprende/git-stash-guarda-tu-trabajo-a-medias/">git stash: guarda tu trabajo a medias</a>
-                                    </div>
+                                            <div class="aside-group">
+                            <a class="aside-group-title" href="/Aprende_con_Pingui_Dev_V2/temas/git/git-primeros-pasos/" >
+                                Primeros pasos <span class="opacity-60">3</span>
+                            </a>
+                                                            <ol>
+                                                                            <li><a href="/Aprende_con_Pingui_Dev_V2/aprende/los-6-comandos-de-git-que-usaras-cada-dia/" >Los 6 comandos de Git que usarás cada día</a></li>
+                                                                            <li><a href="/Aprende_con_Pingui_Dev_V2/aprende/instala-git-y-presentate/" >Instala Git y preséntate</a></li>
+                                                                            <li><a href="/Aprende_con_Pingui_Dev_V2/aprende/tu-primer-repositorio-init-add-y-commit/" >Tu primer repositorio: init, add y commit</a></li>
+                                                                    </ol>
+                                                    </div>
+                                            <div class="aside-group">
+                            <a class="aside-group-title" href="/Aprende_con_Pingui_Dev_V2/temas/git/git-el-dia-a-dia/" >
+                                El día a día <span class="opacity-60">3</span>
+                            </a>
+                                                            <ol>
+                                                                            <li><a href="/Aprende_con_Pingui_Dev_V2/aprende/las-tres-zonas-de-git-trabajo-staging-y-repositorio/" >Las tres zonas de Git: trabajo, staging y repositorio</a></li>
+                                                                            <li><a href="/Aprende_con_Pingui_Dev_V2/aprende/revisa-el-historial-log-diff-y-show/" >Revisa el historial: log, diff y show</a></li>
+                                                                            <li><a href="/Aprende_con_Pingui_Dev_V2/aprende/escribe-buenos-mensajes-de-commit/" >Escribe buenos mensajes de commit</a></li>
+                                                                    </ol>
+                                                    </div>
+                                            <div class="aside-group">
+                            <a class="aside-group-title" href="/Aprende_con_Pingui_Dev_V2/temas/git/git-deshacer-y-ramas/"  aria-current="true" >
+                                Deshacer y ramas <span class="opacity-60">3</span>
+                            </a>
+                                                            <ol>
+                                                                            <li><a href="/Aprende_con_Pingui_Dev_V2/aprende/deshacer-cambios-sin-miedo/"  aria-current="page" >Deshacer cambios sin miedo</a></li>
+                                                                            <li><a href="/Aprende_con_Pingui_Dev_V2/aprende/unir-ramas-en-tu-computadora-merge/" >Unir ramas en tu computadora: merge</a></li>
+                                                                            <li><a href="/Aprende_con_Pingui_Dev_V2/aprende/git-stash-guarda-tu-trabajo-a-medias/" >git stash: guarda tu trabajo a medias</a></li>
+                                                                    </ol>
+                                                    </div>
+                                    </nav>
                     </aside>
     </div>
     </main>
